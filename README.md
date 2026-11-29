@@ -32,3 +32,15 @@ Abrí `index.html` en un navegador. Para trabajar cómodamente, también podés 
 ## Créditos
 
 Proyecto estudiantil de videojuego independiente desarrollado por el equipo de Conurbano Leyends / Compa Studios.
+
+
+## Cambios de esta versión
+- Logo de Compa Studios ampliado en encabezado y pie.
+- Textos informativos, formularios y controles con mayor tamaño y tipografía DM Sans; los títulos principales conservan su fuente original.
+- Botón “Volver arriba” conectado al inicio.
+- Sonidos arcade sintetizados: activalos con el control SONIDO OFF/ON. Los navegadores bloquean el audio automático hasta el primer clic del visitante.
+- Nuevo espacio multimedia “Historia y narrativa”: agregá `assets/videos/historia-narrativa.mp4`.
+- Backend opcional PHP/MySQL preparado para XAMPP en `backend/`; ver `backend/README.md`.
+
+## Importante sobre audio
+El ambiente arcade se reproduce en bucle mientras está activado. Por las reglas de autoplay de los navegadores, el usuario debe pulsar SONIDO una vez. Los sonidos de golpe se disparan al pasar por enlaces y controles mientras el sonido está activado.

@@ -8,7 +8,7 @@
   <title>CONURBANO LEYENDS — La historia se enfrenta</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
   <script defer src="js/main.js"></script>
 </head>
@@ -25,6 +25,7 @@
       <a href="#universo">UNIVERSO</a><a href="#personajes">PERSONAJES</a><a href="#combate">COMBATE</a><a href="#escenarios">ESCENARIOS</a><a href="#multimedia">MULTIMEDIA</a>
     </nav>
     <div class="acciones-cabecera">
+      <button class="control-sonido" id="controlSonido" type="button" aria-pressed="false" aria-label="Activar sonido arcade">♫ <span>SONIDO OFF</span></button>
       <a class="boton boton-mini boton-linea" href="#descarga">JUGAR <span>↗</span></a>
       <div class="menu-cuenta">
         <button class="tres-puntos" id="menuCuenta" aria-label="Abrir menú de usuario" aria-expanded="false">•••</button>
@@ -119,7 +120,8 @@
       <div class="multimedia-grid">
           <div class="multimedia-principal aparece"><span class="etiqueta etiqueta-clara">MATERIAL OFICIAL</span><h2>EL PRIMER<br><em>VISTAZO.</em></h2><p>Teaser e intro oficial de Conurbano Leyends.</p>
             <div class="video-contenedor"><h3>01 / TEASER OFICIAL</h3><div class="video-marco"><iframe src="https://www.youtube.com/embed/1TlXZqw57JM" title="Teaser oficial de Conurbano Leyends" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><a class="video-youtube" href="https://www.youtube.com/watch?v=1TlXZqw57JM" target="_blank" rel="noopener noreferrer">VER EN YOUTUBE ↗</a></div>
-            <div class="video-contenedor"><h3>02 / INTRO OFICIAL</h3><div class="video-marco"><video controls preload="metadata" playsinline><source src="assets/multimedia-intro.mp4" type="video/mp4">Tu navegador no permite reproducir este video.</video></div><p class="video-ayuda">Reproducí la intro directamente desde la página.</p></div></div>
+            <div class="video-contenedor"><h3>02 / INTRO OFICIAL</h3><div class="video-marco"><video controls preload="metadata" playsinline><source src="assets/multimedia-intro.mp4" type="video/mp4">Tu navegador no permite reproducir este video.</video></div><p class="video-ayuda">Reproducí la intro directamente desde la página.</p></div>
+            <div class="video-contenedor video-historia"><h3>03 / HISTORIA Y NARRATIVA</h3><div class="video-marco"><video controls preload="metadata" playsinline poster="assets/escenarios/obelisco-fisura.png"><source src="assets/videos/historia-narrativa.mp4" type="video/mp4">Cuando agregues tu video historia-narrativa.mp4, se reproducirá aquí.</video></div><p class="video-ayuda">Espacio reservado para que agregues el video de historia y narrativa.</p></div></div>
         <div class="recursos aparece">
           <a class="recurso" href="#descarga"><span class="recurso-icono">↓</span><div><small>01 / DESCARGAS</small><h3>Juego completo</h3><p>Accedé a la versión publicada.</p></div><b>↗</b></a>
           <a class="recurso" href="#contacto"><span class="recurso-icono">▤</span><div><small>02 / GUÍAS</small><h3>Tutoriales</h3><p>Aprendé controles y mecánicas.</p></div><b>↗</b></a>
@@ -151,7 +153,7 @@
       <form class="form-contacto aparece" id="formContacto">
         <label for="nombre">TU NOMBRE</label><input id="nombre" name="nombre" placeholder="¿Cómo te llamás?" required maxlength="70">
         <label for="correo">CORREO ELECTRÓNICO</label><input id="correo" name="correo" type="email" placeholder="nombre@correo.com" required>
-        <label for="asunto">¿SOBRE QUÉ QUERÉS HABLAR?</label><select id="asunto" name="asunto"><option>Consulta general</option><option>Prensa y difusión</option><option>Colaboraciones</option><option>Comentarios sobre el juego</option></select>
+        <label for="asunto">¿SOBRE QUÉ QUERÉS HABLAR?</label><select id="asunto" name="asunto"><option>Consulta general</option><option>Prensa y difusión</option><option>Colaboraciones</option><option>Comentarios sobre el juego</option><option>Reseña / opinión del juego</option></select>
         <label for="mensaje">TU MENSAJE</label><textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribí tu mensaje..." required maxlength="1200"></textarea>
         <button class="boton boton-principal" type="submit">PREPARAR MENSAJE <span>↗</span></button><p class="form-nota" id="estadoFormulario">Se abrirá tu aplicación de correo para enviar el mensaje.</p>
       </form>
@@ -161,14 +163,14 @@
   <footer class="pie">
     <a class="marca" href="#"><span class="marca-simbolo"><img src="assets/marca/compastudios-logo.png" alt="CompasStudios" class="logo-compastudios"></span><span class="marca-texto">CONURBANO <b>LEYENDS</b><small>LA HISTORIA SE ENFRENTA</small></span></a>
     <p>© 2026 COMPA STUDIOS · PROYECTO DE VIDEOJUEGO INDEPENDIENTE</p>
-    <a href="#iniciobien" class="volver">VOLVER ARRIBA ↑</a>
+    <a href="#inicio" class="volver" id="volverArriba">VOLVER ARRIBA ↑</a>
   </footer>
 
   <div class="modal-fondo" id="modalFondo" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
       <button class="modal-cerrar" id="cerrarModal" aria-label="Cerrar">×</button>
       <span class="numero">ACCESO DE JUGADOR</span><h2 id="tituloModal">BIENVENIDO<br><em>AL COMBATE.</em></h2>
-      <form id="formCuenta"><label for="usuario">USUARIO O CORREO</label><input id="usuario" type="text" placeholder="Tu usuario" required><label for="clave">CONTRASEÑA</label><input id="clave" type="password" placeholder="Tu contraseña" required minlength="6"><label class="aceptar"><input id="recordar" type="checkbox"> Mantener sesión iniciada</label><button class="boton boton-principal" type="submit" id="enviarCuenta">CONTINUAR <span>→</span></button><p id="estadoCuenta" class="form-nota">Esta interfaz es demostrativa: todavía no está conectada a un sistema de usuarios.</p></form>
+      <form id="formCuenta" data-modo="acceso"><div class="campo-registro" id="campoNombreCuenta" hidden><label for="nombreCuenta">NOMBRE</label><input id="nombreCuenta" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" maxlength="70"></div><label for="usuario">CORREO ELECTRÓNICO</label><input id="usuario" name="correo" type="email" placeholder="nombre@correo.com" autocomplete="email" required><label for="clave">CONTRASEÑA</label><input id="clave" name="clave" type="password" placeholder="Mínimo 8 caracteres" autocomplete="current-password" required minlength="8"><label class="aceptar"><input id="recordar" name="recordar" type="checkbox"> Mantener sesión iniciada</label><button class="boton boton-principal" type="submit" id="enviarCuenta">CONTINUAR <span>→</span></button><p id="estadoCuenta" class="form-nota">La conexión con MySQL se activa al configurar el backend PHP en XAMPP.</p></form>
     </div>
   </div>
   <div class="visor-fondo" id="visorFondo" aria-hidden="true"><button id="cerrarVisor" aria-label="Cerrar imagen">×</button><img id="visorImagen" src="" alt=""><div><b id="visorTitulo"></b><p id="visorDescripcion"></p></div></div>

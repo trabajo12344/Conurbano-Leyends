@@ -90,3 +90,81 @@ img,video,iframe{max-width:100%}
  .galeria-escenarios{grid-template-columns:1fr}.escenario-grande{grid-column:auto}.escenario{min-height:190px}
 }
 @media(hover:none){.marca:hover .logo-compastudios{filter:none;transform:none}}
+
+
+/* ===== Ajustes de legibilidad, marcas y responsive (mantiene el diseño original) ===== */
+:root{--texto:'DM Sans','Manrope',Arial,sans-serif}
+body{font-family:var(--texto);font-size:16px}
+/* Marca Compa Studios más visible en encabezado y pie */
+.encabezado .marca-simbolo{width:clamp(175px,17vw,225px);height:78px}
+.pie .marca-simbolo{width:clamp(205px,21vw,270px);height:94px}
+.marca{gap:13px}
+/* Información, descripciones y controles: los títulos display se conservan intactos */
+.bajada,.universo-texto p:not(.texto-grande),.universo-texto .texto-grande,
+.titulo-doble>p,.combate-intro>p,.tecnica p,.escenario p,.multimedia-principal>p,
+.recurso p,.video-ayuda,.descarga p,.descarga-contenido>small,.equipo-lista p,
+.contacto-texto>p,.form-nota,.visor-fondo p{font-size:clamp(15px,1.05vw,17px);line-height:1.75}
+.universo-texto .texto-grande{font-size:clamp(18px,1.35vw,21px)}
+.personaje-info p{font-size:14px;line-height:1.5}
+.personaje-info>span,.recurso small,.etiqueta,.numero,.sobrelinea,.escenario-etiqueta{font-size:11px;letter-spacing:1.1px}
+.navegacion a,.volver,.enlace-flecha,.redes a,.video-youtube{font-size:12px}
+.boton{font-size:13px;min-height:46px}
+.desplegable button,.desplegable a{font-size:14px;padding:14px}
+.form-contacto label,.modal label{font-size:12px;letter-spacing:1px}
+.form-contacto input,.form-contacto textarea,.form-contacto select,.modal input:not([type=checkbox]){font-size:16px;min-height:50px;padding:14px 16px}
+.form-contacto textarea{min-height:135px}
+.form-nota{font-size:13px}
+.video-contenedor h3{font-size:20px}
+.pie>p{font-size:12px;line-height:1.7}
+.volver{padding:12px 0}
+/* Audio control */
+.control-sonido{display:inline-flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid #78d9ef55;background:#0b1d2d;color:var(--celeste);font:800 11px var(--texto);letter-spacing:.7px;cursor:pointer;transition:.25s}
+.control-sonido:hover,.control-sonido[aria-pressed="true"]{background:#78d9ef;color:#081322;box-shadow:0 0 22px #78d9ef33}
+.control-sonido span{white-space:nowrap}
+.video-historia{padding-top:5px}
+.video-historia .video-marco{box-shadow:0 0 0 1px #78d9ef22}
+.campo-registro[hidden]{display:none!important}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--dorado);outline-offset:3px}
+@media(max-width:1100px){
+ .encabezado .marca-simbolo{width:clamp(145px,19vw,190px);height:66px}
+ .pie .marca-simbolo{width:220px;height:78px}
+ .control-sonido span{display:none}
+}
+@media(max-width:900px){
+ .encabezado{gap:10px}.acciones-cabecera{gap:7px}
+ .encabezado .marca-simbolo{width:clamp(135px,23vw,175px);height:60px}
+ .control-sonido{padding:9px;font-size:15px}
+}
+@media(max-width:600px){
+ body{font-size:15px}
+ .encabezado .marca-simbolo{width:clamp(118px,32vw,155px);height:52px}
+ .pie .marca-simbolo{width:clamp(155px,46vw,195px);height:66px}
+ .pie .marca-texto{font-size:12px}.pie .marca-texto small{font-size:8px}
+ .bajada,.universo-texto p:not(.texto-grande),.universo-texto .texto-grande,
+ .titulo-doble>p,.combate-intro>p,.tecnica p,.multimedia-principal>p,.recurso p,
+ .video-ayuda,.descarga p,.descarga-contenido>small,.equipo-lista p,
+ .contacto-texto>p,.form-nota,.visor-fondo p{font-size:15px;line-height:1.7}
+ .personaje-info p{font-size:13px}
+ .numero,.sobrelinea,.etiqueta,.escenario-etiqueta,.recurso small{font-size:10px}
+ .navegacion a{font-size:14px;padding:15px 3px}
+ .desplegable{width:min(260px,82vw)}
+ .desplegable button,.desplegable a{font-size:15px;padding:15px}
+ .form-contacto label,.modal label{font-size:12px}
+ .form-contacto input,.form-contacto textarea,.form-contacto select,.modal input:not([type=checkbox]){font-size:16px;min-height:52px}
+ .video-contenedor h3{font-size:18px}
+ .video-historia{margin-top:28px}
+ .pie{align-items:flex-start}.pie>p{font-size:11px}
+ .volver{font-size:12px}
+}
+@media(max-width:380px){
+ .encabezado .marca-simbolo{width:108px;height:44px}
+ .pie .marca-simbolo{width:145px;height:58px}
+ .control-sonido{padding:8px;font-size:14px}
+}
+@media(min-width:601px) and (max-width:1024px){
+ .seccion{padding-top:88px;padding-bottom:88px}
+ .titulo-doble>p,.combate-intro>p,.universo-texto p:not(.texto-grande),.contacto-texto>p{font-size:16px}
+ .rejilla-personajes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pie{flex-wrap:wrap}.pie>p{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.control-sonido{transition:none}}
